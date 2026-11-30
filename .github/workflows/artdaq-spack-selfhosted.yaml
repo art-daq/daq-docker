@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ '9', '10' ]
-        spackVer: [ 'v0.28', 'v1.1' ]
+        spackVer: [ 'v1.1' ]
     runs-on: [self-hosted, "alma${{ matrix.os }}"]
     steps:
       - name: Test CVMFS
