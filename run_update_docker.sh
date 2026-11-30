@@ -27,21 +27,21 @@ elif [ ${al10Build:-0} -eq 1 ];then
   osVer=10
 fi
 
-spack0Build=1
+spack0Build=0
 spack1Build=1
 
 if [ $update_local -eq 1 ];then
     # art
-    rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/art-suite-$artVer-al$osVer spack_v0.28/
+    #rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/art-suite-$artVer-al$osVer spack_v0.28/
     rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v1.1/art-suite-$artVer-al$osVer spack_v1.1/
     # artdaq
-    rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/artdaq-$artdaqVer-al$osVer spack_v0.28/
+    #rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/artdaq-$artdaqVer-al$osVer spack_v0.28/
     rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v1.1/artdaq-$artdaqVer-al$osVer spack_v1.1/
     # ots
-    rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/ots-$otsVer-al$osVer spack_v0.28/
+    #rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/ots-$otsVer-al$osVer spack_v0.28/
     rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v1.1/ots-$otsVer-al$osVer spack_v1.1/
     # mu2e
-    rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/mu2e-tdaq-$mu2eVer-al$osVer spack_v0.28/
+    #rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v0.28/mu2e-tdaq-$mu2eVer-al$osVer spack_v0.28/
     rsync -ax --progress /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_v1.1/mu2e-tdaq-$mu2eVer-al$osVer spack_v1.1/
 fi
 
@@ -114,7 +114,7 @@ if [ $spack1Build -eq 1 ];then
 fi
 
 if [ $update_cvmfs -eq 1 ];then
-    rsync -ax --progress spack_v0.28/ artdaq@artdaqgpvm01.fnal.gov:/grid/fermiapp/products/artdaq/spack_v0.28/
+    #rsync -ax --progress spack_v0.28/ artdaq@artdaqgpvm01.fnal.gov:/grid/fermiapp/products/artdaq/spack_v0.28/
     rsync -ax --progress spack_v1.1/ artdaq@artdaqgpvm01.fnal.gov:/grid/fermiapp/products/artdaq/spack_v1.1/
 #    ssh artdaq@artdaqgpvm01.fnal.gov ./update_cvmfs.sh
 fi
