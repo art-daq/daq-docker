@@ -2,15 +2,15 @@
 
 artVer=s135
 artdaqVer=v4_13_00
-otsVer=v3_12_00
-mu2eVer=v16_00_00
+otsVer=v4_00_00
+mu2eVer=v17_00_00
 
 doArtBuild=1
 doArtdaqBuild=1
-doOtsBuild=0
-doMu2eBuild=0
-update_local=1
-update_cvmfs=1
+doOtsBuild=1
+doMu2eBuild=1
+update_local=0
+update_cvmfs=0
 
 checkOnly=0
 forceArtBuild=0
