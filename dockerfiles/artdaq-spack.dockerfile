@@ -26,8 +26,10 @@ RUN chmod +x /opt/artdaq/${SCRIPT_NAME} && \
     ./${SCRIPT_NAME} --develop --dev-only --no-kmod --caen --arch ${ARCH} \
                    --upstream /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_${SPACK_VERSION}/${ARTDAQ_AREA}
 
+RUN source setupARTDAQDEMO && spack install --add llvm py-black lcov py-cmake-format && spack clean -a
+
 # Create artdaq_demo_rte.sh
-RUN rm artdaq_demo_rte.sh; source setupARTDAQDEMO && spack clean -a
+RUN rm artdaq_demo_rte.sh; source setupARTDAQDEMO
 
 RUN rm -rf /cvmfs/fermilab.opensciencegrid.org/products
 

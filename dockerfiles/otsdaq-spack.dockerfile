@@ -30,8 +30,10 @@ RUN chmod +x /opt/otsdaq/$SCRIPT_NAME && \
     ./$SCRIPT_NAME --develop --dev-only --no-kmod --arch ${ARCH} \
                    --upstream /cvmfs/fermilab.opensciencegrid.org/products/artdaq/spack_${SPACK_VERSION}/$OTS_AREA
 
+RUN source setup_ots.sh && spack install --add llvm py-black lcov py-cmake-format && spack clean -a
+
 # Create setup_ots_rte.sh
-RUN rm setup_ots_rte.sh; source setup_ots.sh && spack clean -a
+RUN rm setup_ots_rte.sh; source setup_ots.sh
 
 RUN rm -rf /cvmfs/fermilab.opensciencegrid.org/products
 
